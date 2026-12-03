@@ -23,7 +23,7 @@ The backend owns lots/spaces, drivers/plates, access grants, reservations, parki
 
 ## Staging deployment
 
-Free Azure staging (Container Apps + Static Web Apps + Neon) is described in `docs/DEPLOYMENT.md` and deployed by `.github/workflows/deploy-staging.yml`. In staging the gate's `/api/v1/*` proxy is the Azure Function in `gate/api/`, not the Vite proxy.
+Free Azure staging (Container Apps + Static Web Apps + Neon) is described in `docs/DEPLOYMENT.md`, including the live URLs, resource names and every setting, and deployed by `.github/workflows/deploy-staging.yml`. In staging the gate's `/api/v1/*` proxy is the Azure Function in `gate/api/`, not the Vite proxy.
 
 ## Before finishing a change
 

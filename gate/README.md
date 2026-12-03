@@ -54,6 +54,10 @@ gives the seeded reservation drivers demo plates if they have none, and writes `
 Parkin has no "already inside" check, so a second Enter for the same plate opens a second
 session. The simulator warns about it but still lets the car through.
 
+## Staging deployment
+
+On staging the simulator is an Azure Static Web App, and the Vite proxy is replaced by the Azure Function in `api/`. It forwards `/api/v1/*` to the API and adds `GATE_API_KEY` server side. `pnpm gate:setup --out .env.staging.local` creates the staging key without touching your local `.env.local`. URLs, settings and how to rebuild it are in [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
+
 ## Scripts
 
 ```powershell

@@ -144,6 +144,10 @@ dotnet test tests/Parkin.FunctionalTests/Parkin.FunctionalTests.csproj
 - **IntegrationTests**: database-level invariants (partial unique indexes, idempotency, concurrency, migrations).
 - **FunctionalTests**: full HTTP pipeline through `WebApplicationFactory<Program>`.
 
+## Staging deployment
+
+The API runs in a free Azure staging environment (Container Apps, with a Neon Postgres database), built from `Dockerfile` with `ASPNETCORE_ENVIRONMENT=Staging`. Every push to `main` deploys it. URLs, settings and how to rebuild it are in [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
+
 ## Resources
 
 - [FastEndpoints Documentation](https://fast-endpoints.com/)

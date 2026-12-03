@@ -1,5 +1,7 @@
 # React + TypeScript + Vite
 
+> **Parkin staging:** the operator console is deployed to an Azure Static Web App on every push to `main`, built with `VITE_API_BASE_URL` pointing at the staging API. URLs, settings and how to rebuild it are in [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
@@ -41,7 +43,6 @@ export default defineConfig([
     },
   },
 ])
-
 ```
 
 You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
@@ -71,5 +72,4 @@ export default defineConfig([
     },
   },
 ])
-
 ```
