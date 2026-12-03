@@ -36,7 +36,7 @@ public static class AuthConfig
       }
       else
       {
-        options.Cookie.SameSite = SameSiteMode.Strict;
+        options.Cookie.SameSite = configuration.GetValue("AuthCookie:SameSite", SameSiteMode.Strict);
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
       }
 

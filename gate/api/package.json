@@ -1,0 +1,9 @@
+{
+  "name": "parkin-gate-api",
+  "private": true,
+  "version": "0.0.0",
+  "main": "src/functions/*.js",
+  "dependencies": {
+    "@azure/functions": "^4.17.1"
+  }
+}

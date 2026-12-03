@@ -21,6 +21,10 @@ The backend owns lots/spaces, drivers/plates, access grants, reservations, parki
 - API contract changes are not shared automatically. When a backend request/response DTO changes, update the matching Zod schema in `frontend/src/features/<area>/schemas.ts` (and `gate/src/lib/schemas.ts` for access events). The frontend parses every response with Zod, so a mismatch fails at runtime, not at build time.
 - Wire format: JSON is camelCase, enums are strings, list query params are snake_case (`page`, `per_page`), and errors are RFC 7807 ProblemDetails.
 
+## Staging deployment
+
+Free Azure staging (Container Apps + Static Web Apps + Neon) is described in `docs/DEPLOYMENT.md` and deployed by `.github/workflows/deploy-staging.yml`. In staging the gate's `/api/v1/*` proxy is the Azure Function in `gate/api/`, not the Vite proxy.
+
 ## Before finishing a change
 
 Run the checks for every app you touched:

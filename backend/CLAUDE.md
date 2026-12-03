@@ -71,7 +71,7 @@ Use `Features/Lots/Create/` as the reference slice.
 
 ## Auth
 
-- **Staff**: ASP.NET Identity cookie (`parkin.auth`, 8h sliding) is the default scheme, with `SystemAdmin` and `Operator` roles and `/auth/login`, `/auth/me`, `/auth/logout`. It returns 401/403 instead of redirects. Development uses `SameSite=Lax` over http so the SPA on `:5173` works; production uses `Strict` + `Secure`. Disabling a user bumps the security stamp; `SecurityStampValidatorOptions.ValidationInterval` (30s) bounds how long the old cookie keeps working.
+- **Staff**: ASP.NET Identity cookie (`parkin.auth`, 8h sliding) is the default scheme, with `SystemAdmin` and `Operator` roles and `/auth/login`, `/auth/me`, `/auth/logout`. It returns 401/403 instead of redirects. Development uses `SameSite=Lax` over http so the SPA on `:5173` works; production uses `Strict` + `Secure`, unless `AuthCookie:SameSite` overrides it (staging sets `None` because the console and the API are on different domains). Data Protection keys are stored in Postgres (`DataProtectionKeys`), so cookies survive restarts. Disabling a user bumps the security stamp; `SecurityStampValidatorOptions.ValidationInterval` (30s) bounds how long the old cookie keeps working.
 - **Gates**: `X-Api-Key` (`Infrastructure/ApiKeys/ApiKeyAuthenticationHandler`). Keys are SHA-256 hashed at rest, shown once on creation, and scoped to a parking lot. Gate endpoints opt in with `AuthSchemes(AuthenticationSchemes.ApiKey)` (the constant lives in `Authorization/` so slices don't reference Infrastructure). The lot comes from the `lot_id` claim via `ICurrentUser.RequiredLotId`, never from the request body. `RequiredId` is the API key id for gates and the staff user id for cookies.
 
 ## Access Events (critical path)

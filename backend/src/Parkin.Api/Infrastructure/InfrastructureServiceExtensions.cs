@@ -19,6 +19,7 @@ using Parkin.Api.Features.Plates.List;
 using Parkin.Api.Features.Spaces;
 using Parkin.Api.Features.Spaces.List;
 using Parkin.Api.Features.Users.List;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -55,6 +56,10 @@ public static class InfrastructureServiceExtensions
             .AddEntityFrameworkStores<AppDbContext>()
             .AddSignInManager()
             .AddDefaultTokenProviders();
+
+    services.AddDataProtection()
+            .SetApplicationName("Parkin")
+            .PersistKeysToDbContext<AppDbContext>();
 
     services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>))
            .AddScoped(typeof(IReadRepository<>), typeof(EfRepository<>))

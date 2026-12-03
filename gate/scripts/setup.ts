@@ -7,7 +7,7 @@ const GATE_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
 )
-const ENV_PATH = path.join(GATE_DIR, '.env.local')
+const DEFAULT_ENV_PATH = path.join(GATE_DIR, '.env.local')
 const DEFAULT_LOT_NAME = 'Demo Parking - Central'
 const API_KEY_NAME = 'Gate simulator'
 const AUTH_COOKIE = 'parkin.auth'
@@ -33,9 +33,9 @@ type DemoPlate = { plate: string; driverName: string }
 
 class SetupError extends Error {}
 
-function readExistingEnv() {
-  if (!existsSync(ENV_PATH)) return {}
-  return parseEnv(readFileSync(ENV_PATH, 'utf8')) as Record<string, string>
+function readExistingEnv(envPath: string) {
+  if (!existsSync(envPath)) return {}
+  return parseEnv(readFileSync(envPath, 'utf8')) as Record<string, string>
 }
 
 function log(message: string) {
@@ -178,16 +178,19 @@ async function ensureDemoPlates(client: Client) {
   return results
 }
 
-function writeEnvFile(values: Record<string, string>) {
+function writeEnvFile(envPath: string, values: Record<string, string>) {
   const content = Object.entries(values)
     .map(([key, value]) => `${key}=${value}`)
     .join('\n')
-  writeFileSync(ENV_PATH, `${content}\n`, 'utf8')
+  writeFileSync(envPath, `${content}\n`, 'utf8')
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { lot: { type: 'string' } } })
-  const existing = readExistingEnv()
+  const { values } = parseArgs({
+    options: { lot: { type: 'string' }, out: { type: 'string' } },
+  })
+  const envPath = values.out ? path.resolve(values.out) : DEFAULT_ENV_PATH
+  const existing = readExistingEnv(envPath)
 
   const apiUrl =
     process.env.PARKIN_API_URL ??
@@ -208,14 +211,14 @@ async function main() {
   const apiKey = await resolveApiKey(client, existing.GATE_API_KEY, lot)
   const demoPlates = await ensureDemoPlates(client)
 
-  writeEnvFile({
+  writeEnvFile(envPath, {
     PARKIN_API_URL: apiUrl,
     GATE_API_KEY: apiKey,
     VITE_GATE_LOT_ID: lot.id,
     VITE_GATE_LOT_NAME: lot.name,
     VITE_DEMO_PLATES: JSON.stringify(demoPlates),
   })
-  log(`Wrote ${path.relative(process.cwd(), ENV_PATH) || '.env.local'}`)
+  log(`Wrote ${path.relative(process.cwd(), envPath) || envPath}`)
 }
 
 main().catch((error: unknown) => {

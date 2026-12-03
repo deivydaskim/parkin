@@ -1,4 +1,5 @@
 using System.Reflection;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -17,8 +18,9 @@ using Parkin.Api.Infrastructure.Identity;
 namespace Parkin.Api.Infrastructure.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) :
-  IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options)
+  IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options), IDataProtectionKeyContext
 {
+  public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
   public DbSet<ParkingLot> ParkingLots => Set<ParkingLot>();
   public DbSet<ParkingSpace> ParkingSpaces => Set<ParkingSpace>();
   public DbSet<AuditLogEntry> AuditLogEntries => Set<AuditLogEntry>();
